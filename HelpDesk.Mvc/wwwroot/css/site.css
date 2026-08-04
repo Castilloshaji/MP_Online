@@ -1,0 +1,78 @@
+:root {
+  --ink: #17223a;
+  --muted: #63708a;
+  --glass: rgba(255, 255, 255, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.74);
+  --accent: #007aff;
+  --accent-strong: #3458e6;
+}
+
+html { font-size: 16px; min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding-bottom: 72px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 7% 18%, rgba(46, 161, 255, .62), transparent 26rem),
+    radial-gradient(circle at 89% 10%, rgba(174, 118, 255, .52), transparent 30rem),
+    radial-gradient(circle at 75% 92%, rgba(67, 221, 180, .44), transparent 29rem),
+    radial-gradient(circle at 33% 75%, rgba(255, 191, 117, .35), transparent 24rem),
+    linear-gradient(135deg, #d9eaff 0%, #eef2ff 44%, #e7f7f1 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .5;
+  background: linear-gradient(120deg, rgba(255,255,255,.22), transparent 28%, rgba(255,255,255,.19) 58%, transparent 80%);
+}
+
+.glass-nav, .card, .alert, .form-control, .form-select, .footer {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 12px 32px rgba(62, 96, 151, .16) !important;
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+}
+
+.glass-nav { border-width: 0 0 1px !important; background: rgba(255,255,255,.34) !important; }
+.navbar-brand { color: var(--ink) !important; letter-spacing: -.02em; }
+.navbar .nav-link { color: #3e4d6a; border-radius: 999px; padding: .45rem .8rem; }
+.navbar .nav-link:hover, .navbar .nav-link:focus { color: #102040; background: rgba(255,255,255,.58); }
+
+.card { overflow: hidden; border-radius: 1.6rem !important; color: var(--ink); }
+.card-header { background: rgba(255,255,255,.26) !important; border-bottom: 1px solid rgba(255,255,255,.62) !important; }
+.card-header.text-white, .card-header.text-white * { color: var(--ink) !important; }
+.card-body, .card-footer { color: var(--ink); }
+.text-dark, .form-label, .table, .table-light { color: var(--ink) !important; }
+.text-muted { color: var(--muted) !important; }
+
+.btn { border-radius: 999px; border-width: 1px; font-weight: 600; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 8px 20px rgba(45, 87, 158, .2); }
+.btn-primary { background: linear-gradient(135deg, #41a5ff, #4264f4); border-color: rgba(255,255,255,.6); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 8px 18px rgba(52,104,231,.26); }
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-info, .btn-outline-warning, .btn-outline-danger { color: #20365d; background: rgba(255,255,255,.35); border-color: rgba(255,255,255,.75); }
+.btn-outline-primary:hover, .btn-outline-secondary:hover, .btn-outline-info:hover, .btn-outline-warning:hover, .btn-outline-danger:hover { color: #102040; background: rgba(255,255,255,.75); border-color: #fff; }
+
+.form-control, .form-select { color: var(--ink) !important; border-radius: 1rem; padding: .72rem .9rem; }
+.form-control::placeholder { color: #8994a9; }
+.form-control:focus, .form-select:focus { background: rgba(255,255,255,.72) !important; border-color: rgba(57,137,255,.75) !important; box-shadow: 0 0 0 .24rem rgba(56,142,255,.18) !important; }
+.form-select option { color: #17213b; background: #edf4ff; }
+.bg-light { background: rgba(255,255,255,.28) !important; }
+
+.table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-hover-bg: rgba(255,255,255,.43); --bs-table-border-color: rgba(74, 102, 148, .13); margin-bottom: 0; }
+.table-light { --bs-table-bg: rgba(255,255,255,.26); }
+.table thead th { color: #53617b; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.badge { padding: .45em .72em; border-radius: 999px; }
+.border-top, .border-bottom, .border { border-color: var(--glass-border) !important; }
+.footer { position: fixed; bottom: 0; width: 100%; color: #53617b !important; border-width: 1px 0 0 !important; background: rgba(255,255,255,.3) !important; }
+
+@media (max-width: 767px) {
+  body { padding-bottom: 96px; }
+  .navbar-collapse { padding-top: .8rem; }
+  .container { padding-left: 1rem; padding-right: 1rem; }
+}

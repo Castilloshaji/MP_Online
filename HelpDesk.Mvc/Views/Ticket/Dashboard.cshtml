@@ -1,0 +1,137 @@
+@model HelpDesk.Mvc.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-primary me-2"></i>Help Desk Dashboard</h2>
+        <p class="text-muted">Overview of system support tickets and live metrics</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i> Raise New Ticket
+    </a>
+</div>
+
+<!-- Metrics Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 bg-white border-start border-primary border-4 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-uppercase fw-semibold text-muted small">Total Tickets</span>
+                    <h1 class="display-5 fw-bold text-dark mb-0">@Model.TotalTickets</h1>
+                </div>
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                    <i class="bi bi-ticket-detailed fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 bg-white border-start border-warning border-4 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-uppercase fw-semibold text-muted small">Open Tickets</span>
+                    <h1 class="display-5 fw-bold text-warning mb-0">@Model.OpenTickets</h1>
+                </div>
+                <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                    <i class="bi bi-exclamation-circle fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-3 bg-white border-start border-success border-4 p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-uppercase fw-semibold text-muted small">Closed Tickets</span>
+                    <h1 class="display-5 fw-bold text-success mb-0">@Model.ClosedTickets</h1>
+                </div>
+                <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                    <i class="bi bi-check-circle fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Tickets -->
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2 text-secondary"></i>Recent Tickets</h5>
+        <a asp-action="Index" class="btn btn-outline-primary btn-sm">View All Tickets &rarr;</a>
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.RecentTickets.Any())
+        {
+            <div class="p-4 text-center text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                No support tickets found in the system.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Raised By</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ticket in Model.RecentTickets)
+                        {
+                            <tr>
+                                <td><strong>#@ticket.Id</strong></td>
+                                <td>@ticket.Title</td>
+                                <td>@ticket.RaisedBy</td>
+                                <td>
+                                    @if (ticket.Priority == "High")
+                                    {
+                                        <span class="badge bg-danger">High</span>
+                                    }
+                                    else if (ticket.Priority == "Medium")
+                                    {
+                                        <span class="badge bg-warning text-dark">Medium</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">Low</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (ticket.Status == "Open")
+                                    {
+                                        <span class="badge bg-primary">Open</span>
+                                    }
+                                    else if (ticket.Status == "In Progress")
+                                    {
+                                        <span class="badge bg-warning text-dark">In Progress</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Closed</span>
+                                    }
+                                </td>
+                                <td>@ticket.CreatedDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="text-end">
+                                    <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-info me-1">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

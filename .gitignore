@@ -1,0 +1,26 @@
+# Visual Studio / .NET build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userossc
+*.sln.docstates
+
+# Packages
+*.nupkg
+**/packages/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userhost
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local review artifacts
+tmp/

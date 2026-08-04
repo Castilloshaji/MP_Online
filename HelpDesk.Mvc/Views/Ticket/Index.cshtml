@@ -1,0 +1,128 @@
+@model IEnumerable<HelpDesk.Mvc.Models.Ticket>
+
+@{
+    ViewData["Title"] = "All Tickets";
+    string selectedStatus = ViewBag.SelectedStatus as string ?? "All";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-ticket-perforated text-primary me-2"></i>Help Desk Tickets</h2>
+        <p class="text-muted">Manage, view, edit, and filter support requests</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i> Raise New Ticket
+    </a>
+</div>
+
+<!-- Status Filter Section -->
+<div class="card border-0 shadow-sm rounded-3 mb-4">
+    <div class="card-body py-3">
+        <form method="get" asp-action="Index" class="row align-items-center g-3">
+            <div class="col-md-3">
+                <label for="statusSelect" class="form-label fw-bold mb-0">Filter by Status:</label>
+            </div>
+            <div class="col-md-6">
+                <select id="statusSelect" name="status" class="form-select" onchange="this.form.submit()">
+                    <option value="All" selected="@(selectedStatus == "All")">All Tickets</option>
+                    <option value="Open" selected="@(selectedStatus == "Open")">Open</option>
+                    <option value="In Progress" selected="@(selectedStatus == "In Progress")">In Progress</option>
+                    <option value="Closed" selected="@(selectedStatus == "Closed")">Closed</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="btn-group w-100" role="group" aria-label="Status Quick Filters">
+                    <a asp-action="Index" asp-route-status="All" class="btn btn-sm @(selectedStatus == "All" ? "btn-secondary" : "btn-outline-secondary")">All</a>
+                    <a asp-action="Index" asp-route-status="Open" class="btn btn-sm @(selectedStatus == "Open" ? "btn-primary" : "btn-outline-primary")">Open</a>
+                    <a asp-action="Index" asp-route-status="In Progress" class="btn btn-sm @(selectedStatus == "In Progress" ? "btn-warning" : "btn-outline-warning")">Progress</a>
+                    <a asp-action="Index" asp-route-status="Closed" class="btn btn-sm @(selectedStatus == "Closed" ? "btn-success" : "btn-outline-success")">Closed</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tickets Table -->
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-search fs-1 d-block mb-3 text-secondary"></i>
+                <h5 class="fw-bold">No Tickets Found</h5>
+                <p>No tickets match the selected status filter ("@selectedStatus").</p>
+                <a asp-action="Index" asp-route-status="All" class="btn btn-outline-primary btn-sm">Clear Filter</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Title</th>
+                            <th>Raised By</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ticket in Model)
+                        {
+                            <tr>
+                                <td><strong>#@ticket.Id</strong></td>
+                                <td>@ticket.Title</td>
+                                <td>@ticket.RaisedBy</td>
+                                <td>
+                                    @if (ticket.Priority == "High")
+                                    {
+                                        <span class="badge bg-danger">High</span>
+                                    }
+                                    else if (ticket.Priority == "Medium")
+                                    {
+                                        <span class="badge bg-warning text-dark">Medium</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">Low</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (ticket.Status == "Open")
+                                    {
+                                        <span class="badge bg-primary">Open</span>
+                                    }
+                                    else if (ticket.Status == "In Progress")
+                                    {
+                                        <span class="badge bg-warning text-dark">In Progress</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Closed</span>
+                                    }
+                                </td>
+                                <td>@ticket.CreatedDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-outline-info" title="View Details">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@ticket.Id" class="btn btn-outline-warning" title="Edit Ticket">
+                                            <i class="bi bi-pencil"></i> Edit
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@ticket.Id" class="btn btn-outline-danger" title="Delete Ticket">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

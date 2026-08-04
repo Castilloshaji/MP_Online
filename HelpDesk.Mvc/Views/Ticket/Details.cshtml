@@ -1,0 +1,83 @@
+@model HelpDesk.Mvc.Models.Ticket
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 fw-bold"><i class="bi bi-ticket-detailed me-2"></i>Ticket #@Model.Id Details</h4>
+                <div>
+                    @if (Model.Status == "Open")
+                    {
+                        <span class="badge bg-light text-primary fs-6">Open</span>
+                    }
+                    else if (Model.Status == "In Progress")
+                    {
+                        <span class="badge bg-warning text-dark fs-6">In Progress</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success fs-6">Closed</span>
+                    }
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-dark mb-3">@Model.Title</h3>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <span class="text-muted d-block small text-uppercase fw-semibold">Raised By</span>
+                        <strong class="fs-5 text-dark"><i class="bi bi-person me-1"></i>@Model.RaisedBy</strong>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <span class="text-muted d-block small text-uppercase fw-semibold">Priority</span>
+                        @if (Model.Priority == "High")
+                        {
+                            <span class="badge bg-danger fs-6"><i class="bi bi-exclamation-triangle me-1"></i>High</span>
+                        }
+                        else if (Model.Priority == "Medium")
+                        {
+                            <span class="badge bg-warning text-dark fs-6"><i class="bi bi-dash-circle me-1"></i>Medium</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info text-dark fs-6"><i class="bi bi-arrow-down-circle me-1"></i>Low</span>
+                        }
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <span class="text-muted d-block small text-uppercase fw-semibold">Created Date</span>
+                        <span class="text-dark"><i class="bi bi-calendar-event me-1"></i>@Model.CreatedDate.ToString("F")</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <span class="text-muted d-block small text-uppercase fw-semibold">Status</span>
+                        <span class="fw-bold text-dark">@Model.Status</span>
+                    </div>
+                </div>
+
+                <div class="border-top pt-3 mb-4">
+                    <span class="text-muted d-block small text-uppercase fw-semibold mb-2">Description</span>
+                    <div class="p-3 bg-light rounded border">
+                        <p class="mb-0 text-dark" style="white-space: pre-wrap;">@Model.Description</p>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to List
+                    </a>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                            <i class="bi bi-pencil me-1"></i> Edit Ticket
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i> Delete Ticket
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
